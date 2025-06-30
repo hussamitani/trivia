@@ -1,0 +1,24 @@
+{
+    "title": "Python Programming Basics",
+    "description": "Essential Python concepts for beginners.",
+    "flashcards": [
+        {
+            "question": "What is the difference between a list and a tuple in Python?",
+            "answer": "Lists are mutable (can be modified), while tuples are immutable (cannot be changed after creation).",
+            "hint": "Think about modifying vs. fixed data.",
+            "explanation": "**Lists** use square brackets `[]` and support methods like `.append()`.\n\n**Tuples** use parentheses `()` and are faster for fixed data.\n\nExample:\n```python\nmy_list = [1, 2, 3]\nmy_tuple = (1, 2, 3)\n```"
+        },
+        {
+            "question": "How do you write a 'for' loop in Python?",
+            "answer": "`for item in iterable:`",
+            "hint": "It starts with the keyword 'for'.",
+            "explanation": "Example loop:\n```python\nfruits = [\"apple\", \"banana\"]\nfor fruit in fruits:\n    print(fruit)\n```\n\n- `fruit` is the loop variable.\n- `fruits` is the iterable (e.g., list)."
+        },
+        {
+            "question": "What does the `__init__` method do in a class?",
+            "answer": "It initializes new objects (constructor) when the class is instantiated.",
+            "hint": null,
+            "explanation": "**Example:**\n```python\nclass Dog:\n    def __init__(self, name):\n        self.name = name  # Assigns the argument to the instance\n\nmy_dog = Dog(\"Fido\")  # Calls __init__\n```"
+        }
+    ]
+}

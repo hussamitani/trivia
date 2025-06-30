@@ -1,0 +1,24 @@
+{
+    "title": "Spanish Vocabulary",
+    "description": "Common Spanish words and phrases.",
+    "flashcards": [
+        {
+            "question": "How do you say 'hello' in Spanish?",
+            "answer": "Hola",
+            "hint": "Sounds like 'ola' in English.",
+            "explanation": "**Usage:**\n- Informal: \"¡Hola! ¿Cómo estás?\" (Hello! How are you?)\n- Formal: \"Buenos días\" (Good morning)."
+        },
+        {
+            "question": "Translate 'goodbye' to Spanish.",
+            "answer": "Adiós",
+            "hint": null,
+            "explanation": "**Alternatives:**\n- Casual: \"Hasta luego\" (See you later)\n- Nighttime: \"Buenas noches\" (Good night)"
+        },
+        {
+            "question": "What is 'thank you' in Spanish?",
+            "answer": "Gracias",
+            "hint": "Rhymes with 'fantas'.",
+            "explanation": "**Enhanced politeness:**\n- \"Muchas gracias\" (Thank you very much)\n- \"Mil gracias\" (A thousand thanks)"
+        }
+    ]
+}

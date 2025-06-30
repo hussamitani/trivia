@@ -1,0 +1,24 @@
+{
+    "title": "Science Trivia",
+    "description": "Fun facts about biology and physics.",
+    "flashcards": [
+        {
+            "question": "What is the powerhouse of the cell?",
+            "answer": "Mitochondria",
+            "hint": "Starts with 'M'.",
+            "explanation": "**Function:**\n- Generates ATP (energy currency).\n- Has its own DNA (!)."
+        },
+        {
+            "question": "What is Newton's First Law of Motion?",
+            "answer": "An object in motion stays in motion unless acted upon by an external force.",
+            "hint": "Also called the 'Law of Inertia'.",
+            "explanation": "**Real-world example:**\n- A seatbelt stops you from flying forward in a sudden brake (the car stops, but you keep moving)."
+        },
+        {
+            "question": "What gas do plants absorb during photosynthesis?",
+            "answer": "Carbon dioxide (CO₂)",
+            "hint": "Humans exhale this.",
+            "explanation": "**Process summary:**\n1. Plants absorb CO₂ + sunlight.\n2. Release oxygen (O₂).\n3. Store energy as glucose."
+        }
+    ]
+}
