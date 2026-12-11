@@ -57,6 +57,12 @@ class Question extends Model
         'sort_order' => 'int',
     ];
 
+    /** Points this question is worth: one per correct option. Needs options loaded. */
+    public function maxPoints(): int
+    {
+        return $this->options->where('is_correct', true)->count();
+    }
+
     public function quiz(): BelongsTo
     {
         return $this->belongsTo(Quiz::class);

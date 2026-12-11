@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ScoringStrategy;
 use Database\Factories\QuizFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -14,6 +15,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property string $title
  * @property string|null $description
+ * @property ScoringStrategy $scoring_strategy
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Collection<int, Attempt> $attempts
@@ -41,6 +43,15 @@ class Quiz extends Model
     protected $fillable = [
         'title',
         'description',
+        'scoring_strategy',
+    ];
+
+    protected $casts = [
+        'scoring_strategy' => ScoringStrategy::class,
+    ];
+
+    protected $attributes = [
+        'scoring_strategy' => 'no_penalty',
     ];
 
     public function questions(): HasMany
@@ -53,9 +64,9 @@ class Quiz extends Model
         return $this->hasMany(Attempt::class);
     }
 
-    /** Highest possible score: every option's points, the same total the results page uses. Needs questions.options loaded. */
+    /** Highest possible score under every strategy: one point per correct option. Needs questions.options loaded. */
     public function maxScore(): int
     {
-        return (int) round($this->questions->pluck('options')->flatten()->sum('points'));
+        return $this->questions->sum(fn (Question $question) => $question->maxPoints());
     }
 }

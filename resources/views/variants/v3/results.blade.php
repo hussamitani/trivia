@@ -15,8 +15,9 @@
     </div>
 
     <div class="v3-grade">
-        <h1 class="v3-score"><span class="sr-only">Score: </span>{{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}</h1>
+        <h1 class="v3-score"><span class="sr-only">Score: </span>{{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}</h1>
         <p class="v3-pen-note">Graded. Red marks show what changed your score.</p>
+        <p class="v3-pen-note">{{ $attempt->quiz->scoring_strategy->hint() }}</p>
     </div>
 
     @foreach($attempt->quiz->questions as $index => $question)
@@ -27,7 +28,7 @@
         <section class="v3-item">
             <div class="v3-item-head">
                 <span>Question {{ $index + 1 }} of {{ $attempt->quiz->questions->count() }}</span>
-                <span>{{$question->options->sum('points')}} points</span>
+                <span>{{$question->maxPoints()}} points</span>
             </div>
             <h2 class="v3-question">{{ $question->text }}</h2>
             <ul class="v3-list" role="list">
@@ -59,10 +60,10 @@
                             {{ $option->text }}
                             <span class="v3-row-pts">
                                 @if($isSelected && $isCorrect)
-                                    (+{{$option->points}} point)
+                                    (+1 point)
                                 @elseif($isCorrect)
-                                    ({{$option->points}} point missed)
-                                @elseif($isSelected)
+                                    (1 point missed)
+                                @elseif($isSelected && $attempt->quiz->scoring_strategy->penalizesWrongPicks())
                                     (-1 point)
                                 @endif
                             </span>

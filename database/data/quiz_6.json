@@ -8,13 +8,11 @@
             "options": [
                 {
                     "text": "Fahrenheit",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Celsius",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Kilometer",
@@ -30,8 +28,7 @@
                 },
                 {
                     "text": "Kelvin",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         }

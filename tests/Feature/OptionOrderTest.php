@@ -82,7 +82,7 @@ class OptionOrderTest extends TestCase
         $quiz = Quiz::factory()->create();
         $question = $quiz->questions()->create(['text' => 'Pick one', 'type' => QuestionType::SINGLE_CHOICE]);
         foreach (range(1, 6) as $n) {
-            $question->options()->create(['text' => "Answer {$n}", 'is_correct' => $n === 1, 'points' => $n === 1 ? 1 : 0]);
+            $question->options()->create(['text' => "Answer {$n}", 'is_correct' => $n === 1]);
         }
 
         $expected = OptionOrder::for($question->options()->get(), $user->id, $quiz->id, $question->id)

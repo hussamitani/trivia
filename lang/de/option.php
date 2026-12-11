@@ -7,7 +7,6 @@ return [
     'fields' => [
         'text' => 'Antwort',
         'is_correct' => 'Richtig',
-        'points' => 'Punkte',
     ],
 
     'actions' => [

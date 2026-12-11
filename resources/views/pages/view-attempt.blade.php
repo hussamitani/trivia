@@ -9,7 +9,8 @@
             <div class="card-body">
                 <h1 class="mb-2 card-title text-3xl text-center">{{ $attempt->quiz->title }}</h1>
                 <p class="mb-0"><strong>User:</strong> {{ $attempt->user->name }}</p>
-                <p class="mb-0"><strong>Score:</strong> {{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}</p>
+                <p class="mb-0"><strong>Score:</strong> {{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}</p>
+                <p class="mb-0"><strong>Scoring:</strong> {{ $attempt->quiz->scoring_strategy->hint() }}</p>
                 <p class="mb-0"><strong>Time:</strong> {{ $attempt->started_at->diff($attempt->ended_at)->format('%H:%I:%S') }}</p>
             </div>
         </div>
@@ -24,7 +25,7 @@
             <div class="mb-8">
                 <div class="font-semibold mb-4 text-lg">
                     Question {{ $index + 1 }} of {{ $attempt->quiz->questions->count() }}
-                    <span class="text-sm font-light">({{$question->options->sum('points')}} points)</span>
+                    <span class="text-sm font-light">({{$question->maxPoints()}} points)</span>
                 </div>
                 <div class="mb-3 text-2xl">{{ $question->text }}</div>
                 <div class="flex flex-col gap-3">
@@ -48,10 +49,10 @@
                             <span>{{ $option->text }}
                                 <span class="text-xs">
                                     @if($isSelected && $isCorrect)
-                                        (+{{$option->points}} point)
+                                        (+1 point)
                                     @elseif($isCorrect)
-                                        ({{$option->points}} point missed)
-                                    @elseif($isSelected)
+                                        (1 point missed)
+                                    @elseif($isSelected && $attempt->quiz->scoring_strategy->penalizesWrongPicks())
                                         (-1 point)
                                     @endif
                                 </span>

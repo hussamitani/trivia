@@ -25,7 +25,7 @@ class AdminPanelTest extends TestCase
         $user = User::factory()->create();
         $quiz = Quiz::factory()->create(['title' => 'Capitals']);
         $question = $quiz->questions()->create(['text' => 'Capital of France?', 'type' => QuestionType::SINGLE_CHOICE]);
-        $question->options()->create(['text' => 'Paris', 'is_correct' => true, 'points' => 1]);
+        $question->options()->create(['text' => 'Paris', 'is_correct' => true]);
         Attempt::create(['quiz_id' => $quiz->id, 'user_id' => $user->id, 'started_at' => now()->subMinute(), 'ended_at' => now()]);
 
         $this->actingAs($user);

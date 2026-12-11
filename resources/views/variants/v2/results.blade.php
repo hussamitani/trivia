@@ -6,13 +6,15 @@
                 <dl>
                     <dt>Team</dt>
                     <dd>{{ $attempt->user->name }}</dd>
+                    <dt>Scoring</dt>
+                    <dd>{{ $attempt->quiz->scoring_strategy->hint() }}</dd>
                     <dt>Time</dt>
                     <dd>{{ $attempt->started_at->diff($attempt->ended_at)->format('%H:%I:%S') }}</dd>
                 </dl>
             </div>
             <p class="v2-total">
                 <small>Score</small>
-                {{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}
+                {{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}
             </p>
         </div>
     </section>
@@ -26,7 +28,7 @@
             <article class="v2-round">
                 <div class="v2-round-head">
                     <span>Question {{ $index + 1 }} of {{ $attempt->quiz->questions->count() }}</span>
-                    <span>{{$question->options->sum('points')}} points</span>
+                    <span>{{$question->maxPoints()}} points</span>
                 </div>
                 <h2 class="v2-round-q">{{ $question->text }}</h2>
                 <ul class="v2-options">
@@ -56,10 +58,10 @@
                                 <span>{{ $option->text }}</span>
                                 <span class="v2-pts">
                                     @if($isSelected && $isCorrect)
-                                        (+{{$option->points}} point)
+                                        (+1 point)
                                     @elseif($isCorrect)
-                                        ({{$option->points}} point missed)
-                                    @elseif($isSelected)
+                                        (1 point missed)
+                                    @elseif($isSelected && $attempt->quiz->scoring_strategy->penalizesWrongPicks())
                                         (-1 point)
                                     @endif
                                 </span>

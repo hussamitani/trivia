@@ -15,7 +15,6 @@ use Illuminate\Support\Carbon;
  * @property string $text
  * @property bool $is_correct
  * @property int $sort_order
- * @property int $points
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Question $question
@@ -27,7 +26,6 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|Option whereCreatedAt($value)
  * @method static Builder<static>|Option whereId($value)
  * @method static Builder<static>|Option whereIsCorrect($value)
- * @method static Builder<static>|Option wherePoints($value)
  * @method static Builder<static>|Option whereQuestionId($value)
  * @method static Builder<static>|Option whereSortOrder($value)
  * @method static Builder<static>|Option whereText($value)
@@ -45,7 +43,6 @@ class Option extends Model
         'text',
         'is_correct',
         'sort_order',
-        'points',
     ];
 
     protected $casts = [
@@ -54,7 +51,6 @@ class Option extends Model
 
     protected $hidden = [
         // 'is_correct',
-        // 'points'
     ];
 
     public function question(): BelongsTo

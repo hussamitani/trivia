@@ -233,17 +233,17 @@ class AttemptNavigationTest extends TestCase
         $quiz = Quiz::factory()->create();
 
         $single = $quiz->questions()->create(['text' => 'First question', 'type' => QuestionType::SINGLE_CHOICE]);
-        $single->options()->create(['text' => 'Right', 'is_correct' => true, 'points' => 1]);
-        $single->options()->create(['text' => 'Wrong', 'is_correct' => false, 'points' => 0]);
+        $single->options()->create(['text' => 'Right', 'is_correct' => true]);
+        $single->options()->create(['text' => 'Wrong', 'is_correct' => false]);
 
         $multi = $quiz->questions()->create(['text' => 'Second question', 'type' => QuestionType::MULTIPLE_CHOICE]);
         foreach ([true, true, false, false] as $i => $correct) {
-            $multi->options()->create(['text' => "Option {$i}", 'is_correct' => $correct, 'points' => $correct ? 1 : 0]);
+            $multi->options()->create(['text' => "Option {$i}", 'is_correct' => $correct]);
         }
 
         $third = $quiz->questions()->create(['text' => 'Third question', 'type' => QuestionType::SINGLE_CHOICE]);
-        $third->options()->create(['text' => 'Yes', 'is_correct' => true, 'points' => 1]);
-        $third->options()->create(['text' => 'No', 'is_correct' => false, 'points' => 0]);
+        $third->options()->create(['text' => 'Yes', 'is_correct' => true]);
+        $third->options()->create(['text' => 'No', 'is_correct' => false]);
 
         return $quiz->load('questions.options');
     }

@@ -32,7 +32,7 @@ class QuizAttemptTest extends DuskTestCase
         foreach (['First question?', 'Second question?', 'Third question?'] as $text) {
             $question = $this->quiz->questions()->create(['text' => $text, 'type' => QuestionType::SINGLE_CHOICE]);
             foreach (['Alpha', 'Bravo', 'Charlie', 'Delta'] as $i => $option) {
-                $question->options()->create(['text' => $option, 'is_correct' => $i === 0, 'points' => $i === 0 ? 1 : 0]);
+                $question->options()->create(['text' => $option, 'is_correct' => $i === 0]);
             }
         }
     }

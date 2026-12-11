@@ -82,7 +82,7 @@
     </h2>
     <p id="qa-confirm-text">
         @if($unansweredNumbers->isNotEmpty())
-            Unanswered questions score 0 points.
+            Unanswered questions score 0 points. {{ $quiz->scoring_strategy->hint() }}
         @endif
         @if($flaggedNumbers->isNotEmpty())
             You flagged {{ $flaggedNumbers->count() === 1 ? 'a question' : 'some questions' }} to look at again.

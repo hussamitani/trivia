@@ -146,8 +146,8 @@ class AttemptDraftTest extends TestCase
 
         foreach (['What is 2+2' => ['4', '5'], 'What is 3+3' => ['6', '7']] as $text => [$right, $wrong]) {
             $question = $quiz->questions()->create(['text' => $text, 'type' => QuestionType::SINGLE_CHOICE]);
-            $question->options()->create(['text' => $right, 'is_correct' => true, 'points' => '1']);
-            $question->options()->create(['text' => $wrong, 'is_correct' => false, 'points' => '0']);
+            $question->options()->create(['text' => $right, 'is_correct' => true]);
+            $question->options()->create(['text' => $wrong, 'is_correct' => false]);
         }
 
         return $quiz->load('questions.options');

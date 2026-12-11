@@ -9,7 +9,11 @@
             </tr>
             <tr class="v7-board-score">
                 <th scope="row">Score</th>
-                <td>{{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}</td>
+                <td>{{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}</td>
+            </tr>
+            <tr>
+                <th scope="row">Rules</th>
+                <td>{{ $attempt->quiz->scoring_strategy->hint() }}</td>
             </tr>
             <tr>
                 <th scope="row">Time</th>
@@ -26,7 +30,7 @@
         <section class="v7-review">
             <div class="v7-pixel v7-review-head">
                 <span>Question {{ $index + 1 }} of {{ $attempt->quiz->questions->count() }}</span>
-                <span class="v7-pts">{{$question->options->sum('points')}} points</span>
+                <span class="v7-pts">{{$question->maxPoints()}} points</span>
             </div>
             <h2 class="v7-review-q">{{ $question->text }}</h2>
             <ul class="v7-rlist">
@@ -60,10 +64,10 @@
                         <span class="v7-ropt-body">{{ $option->text }}
                             <span class="v7-ropt-pts">
                                 @if($isSelected && $isCorrect)
-                                    (+{{$option->points}} point)
+                                    (+1 point)
                                 @elseif($isCorrect)
-                                    ({{$option->points}} point missed)
-                                @elseif($isSelected)
+                                    (1 point missed)
+                                @elseif($isSelected && $attempt->quiz->scoring_strategy->penalizesWrongPicks())
                                     (-1 point)
                                 @endif
                             </span>

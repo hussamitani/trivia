@@ -5,12 +5,14 @@
             <dl>
                 <dt>Player</dt>
                 <dd>{{ $attempt->user->name }}</dd>
+                <dt>Scoring</dt>
+                <dd>{{ $attempt->quiz->scoring_strategy->hint() }}</dd>
                 <dt>Time</dt>
                 <dd>{{ $attempt->started_at->diff($attempt->ended_at)->format('%H:%I:%S') }}</dd>
             </dl>
         </div>
         <div class="v10-scorechip">
-            <strong>{{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}</strong>
+            <strong>{{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}</strong>
             <span>points</span>
         </div>
     </section>
@@ -23,7 +25,7 @@
         <article class="v10-rcard">
             <div class="v10-rhead">
                 <span>Question {{ $index + 1 }} of {{ $attempt->quiz->questions->count() }}</span>
-                <span class="v10-rpoints">{{$question->options->sum('points')}} points</span>
+                <span class="v10-rpoints">{{$question->maxPoints()}} points</span>
             </div>
             <h2 class="v10-rq">{{ $question->text }}</h2>
             <ul class="v10-rlist">
@@ -56,10 +58,10 @@
                             {{ $option->text }}
                             <span class="v10-pts">
                                 @if($isSelected && $isCorrect)
-                                    (+{{$option->points}} point)
+                                    (+1 point)
                                 @elseif($isCorrect)
-                                    ({{$option->points}} point missed)
-                                @elseif($isSelected)
+                                    (1 point missed)
+                                @elseif($isSelected && $attempt->quiz->scoring_strategy->penalizesWrongPicks())
                                     (-1 point)
                                 @endif
                             </span>

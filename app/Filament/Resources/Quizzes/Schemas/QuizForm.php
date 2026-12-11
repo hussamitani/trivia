@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Quizzes\Schemas;
 
 use App\Enums\QuestionType;
+use App\Enums\ScoringStrategy;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -23,6 +24,13 @@ class QuizForm
                 Textarea::make('description')
                     ->label(__('quiz.fields.description'))
                     ->columnSpanFull(),
+                Select::make('scoring_strategy')
+                    ->label(__('quiz.fields.scoring_strategy'))
+                    ->helperText(__('quiz.scoring_strategy_help'))
+                    ->options(fn () => ScoringStrategy::labels())
+                    ->default(ScoringStrategy::NO_PENALTY->value)
+                    ->selectablePlaceholder(false)
+                    ->required(),
                 Repeater::make('questions')
                     ->label(__('question.plural_model_label'))
                     ->addActionLabel(__('question.actions.add'))
@@ -54,12 +62,6 @@ class QuizForm
                                     ->label(__('option.fields.is_correct'))
                                     ->inline(false)
                                     ->required(),
-                                TextInput::make('points')
-                                    ->label(__('option.fields.points'))
-                                    ->required()
-                                    ->numeric()
-                                    ->minValue(0)
-                                    ->default(0),
                             ]),
                     ]),
             ])

@@ -3,74 +3,22 @@
 namespace App\Listeners;
 
 use App\Events\QuizAttemptSubmitted;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
 class CalculateAttemptPointsListener // implements ShouldQueue
 {
     /**
-     * Create the event listener.
-     */
-    public function __construct()
-    {
-        //
-    }
-
-    /**
-     * Handle the event.
+     * Score the attempt with the quiz's scoring strategy.
      */
     public function handle(QuizAttemptSubmitted $event): void
     {
-        $quiz = $event->attempt->quiz;
-        $choices = $event->attempt->choices;
+        $attempt = $event->attempt;
+        $attempt->loadMissing(['quiz.questions.options', 'choices']);
 
-        $points = 0;
-        foreach ($quiz->questions as $question) {
-            $temp = 0;
-            $questionChoice = $choices->where('question_id', $question->id)->first();
-            if (! $questionChoice?->selected_options) {
-                continue; // Skip if no choice was made for this question
-            }
-            $selectedOptions = $questionChoice->selected_options;
-            $temp += $this->getPointsForCorrectChoices($question, $selectedOptions);
-            $temp -= $this->getNegativePointsForWronglySelectedChoices($question, $selectedOptions);
-            // $temp -= $this->getMissedPointsForNotSelectedCorrectOptions($question, $selectedOptions);
+        /** @var array<int, array<int>|null> $selections question id => selected option ids */
+        $selections = $attempt->choices->pluck('selected_options', 'question_id')->all();
 
-            $points += max(0, $temp);
-        }
-
-        $event->attempt->update([
-            'final_score' => max(0, $points),
+        $attempt->update([
+            'final_score' => $attempt->quiz->scoring_strategy->scorer()->score($attempt->quiz, $selections),
         ]);
-    }
-
-    public function getPointsForCorrectChoices(mixed $question, array $selectedOptions): float|int
-    {
-        return $question->options
-            ->where('is_correct', true)
-            ->whereIn('id', $selectedOptions)
-            ->pluck('points')
-            ->sum();
-    }
-
-    public function getMissedPointsForNotSelectedCorrectOptions(mixed $question, array $selectedOptions): float|int
-    {
-        return $question->options
-            ->where('is_correct', true)
-            ->whereNotIn('id', $selectedOptions)
-            ->pluck('points')
-            ->sum();
-    }
-
-    private function getNegativePointsForWronglySelectedChoices(mixed $question, array $selectedOptions): float|int
-    {
-        $averagePoints = $question->options
-            ->where('is_correct', false)
-            ->pluck('points')
-            ->avg();
-
-        return $question->options
-            ->where('is_correct', false)
-            ->whereIn('id', $selectedOptions)
-            ->count() * $averagePoints;
     }
 }

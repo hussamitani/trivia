@@ -2,7 +2,7 @@
     <section class="v4-card v4-results__score" aria-labelledby="v4-r-title">
         <div class="v4-card__head">
             <span>Results</span>
-            <span class="v4-grade" aria-label="Score">{{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}</span>
+            <span class="v4-grade" aria-label="Score">{{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}</span>
         </div>
         <div class="v4-card__ruled">
             <h1 id="v4-r-title" class="v4-title">{{ $attempt->quiz->title }}</h1>
@@ -10,7 +10,9 @@
                 <dt>User</dt>
                 <dd>{{ $attempt->user->name }}</dd>
                 <dt>Score</dt>
-                <dd>{{ round($attempt->final_score, 2) }} / {{ round($attempt->quiz->questions->pluck('options')->flatten()->sum('points')) }}</dd>
+                <dd>{{ round($attempt->final_score, 2) }} / {{ $attempt->max_score }}</dd>
+                <dt>Scoring</dt>
+                <dd>{{ $attempt->quiz->scoring_strategy->hint() }}</dd>
                 <dt>Time</dt>
                 <dd>{{ $attempt->started_at->diff($attempt->ended_at)->format('%H:%I:%S') }}</dd>
             </dl>
@@ -27,7 +29,7 @@
                 <div class="v4-card__head">
                     <span>
                         Question {{ $index + 1 }} of {{ $attempt->quiz->questions->count() }}
-                        <span class="v4-pts">({{$question->options->sum('points')}} points)</span>
+                        <span class="v4-pts">({{$question->maxPoints()}} points)</span>
                     </span>
                     <span class="v4-stamp v4-stamp--got">✓ Got it</span>
                     <span class="v4-stamp v4-stamp--review">↺ Review</span>
@@ -65,10 +67,10 @@
                                         <span class="v4-ropt__text">{{ $option->text }}</span>
                                         <span class="v4-ropt__note">
                                             @if($isSelected && $isCorrect)
-                                                (+{{$option->points}} point)
+                                                (+1 point)
                                             @elseif($isCorrect)
-                                                ({{$option->points}} point missed)
-                                            @elseif($isSelected)
+                                                (1 point missed)
+                                            @elseif($isSelected && $attempt->quiz->scoring_strategy->penalizesWrongPicks())
                                                 (-1 point)
                                             @endif
                                         </span>

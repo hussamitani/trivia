@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\QuestionType;
+use App\Enums\ScoringStrategy;
 use App\Models\Option;
 use App\Models\Question;
 use App\Models\Quiz;
@@ -15,39 +16,10 @@ class QuizSeeder extends Seeder
      */
     public function run(): void
     {
-        // load json from database/data
-        /*
-        $this->importQuiz(database_path('data/quiz_1.json'));
-        $this->importQuiz(database_path('data/quiz_2.json'));
-        $this->importQuiz(database_path('data/quiz_3.json'));
-        $this->importQuiz(database_path('data/quiz_4.json'));
-        $this->importQuiz(database_path('data/quiz_5.json'));
-        $this->importQuiz(database_path('data/quiz_6.json'));
-        $this->importQuiz(database_path('data/quiz_7.json'));
-        $this->importQuiz(database_path('data/quiz_8.json'));
-        $this->importQuiz(database_path('data/quiz_9.json'));
-        $this->importQuiz(database_path('data/quiz_10.json'));
-        $this->importQuiz(database_path('data/quiz_11.json'));
-        $this->importQuiz(database_path('data/quiz_12.json'));
-        $this->importQuiz(database_path('data/quiz_13.json'));
-        $this->importQuiz(database_path('data/quiz_14.json'));
-        $this->importQuiz(database_path('data/quiz_15.json'));
-        $this->importQuiz(database_path('data/quiz_16.json'));
-        $this->importQuiz(database_path('data/quiz_17.json'));
-        $this->importQuiz(database_path('data/quiz_18.json'));
-        $this->importQuiz(database_path('data/quiz_19.json'));
-        $this->importQuiz(database_path('data/quiz_21.json'));
-        $this->importQuiz(database_path('data/quiz_22.json'));
-        $this->importQuiz(database_path('data/quiz_23.json'));
-        $this->importQuiz(database_path('data/quiz_24.json'));
-        $this->importQuiz(database_path('data/quiz_25.json'));
-        $this->importQuiz(database_path('data/quiz_26.json'));
-        $this->importQuiz(database_path('data/quiz_27.json'));
-        $this->importQuiz(database_path('data/quiz_28.json'));
-        $this->importQuiz(database_path('data/quiz_29.json'));
-        */
-        $this->importQuiz(database_path('data/quiz_30.json'));
-        $this->importQuiz(database_path('data/quiz_31.json'));
+        // The quizzes that ship with the repo: database/data/quiz_1.json … quiz_10.json
+        foreach (range(1, 10) as $number) {
+            $this->importQuiz(database_path("data/quiz_{$number}.json"));
+        }
     }
 
     public function importQuiz(string $path): void
@@ -58,6 +30,7 @@ class QuizSeeder extends Seeder
         $quiz = Quiz::create([
             'title' => $data['title'],
             'description' => $data['description'],
+            'scoring_strategy' => ScoringStrategy::tryFrom($data['scoring_strategy'] ?? '') ?? ScoringStrategy::NO_PENALTY,
         ]);
 
         $questionSortOrder = 0;
@@ -78,7 +51,6 @@ class QuizSeeder extends Seeder
                     'text' => $option['text'],
                     'is_correct' => $option['is_correct'] ?? false,
                     'sort_order' => $option['sort_order'] ?? $optionSortOrder,
-                    'points' => $option['is_correct'] ? $option['points'] : 0,
                 ]);
 
                 $optionSortOrder++;

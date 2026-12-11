@@ -69,9 +69,11 @@ class ProfileAttemptGroupsTest extends TestCase
     private function quiz(string $title): Quiz
     {
         $quiz = Quiz::factory()->create(['title' => $title]);
-        $question = $quiz->questions()->create(['text' => 'Q?', 'type' => QuestionType::SINGLE_CHOICE]);
-        $question->options()->create(['text' => 'Right', 'is_correct' => true, 'points' => 2]);
-        $question->options()->create(['text' => 'Wrong', 'is_correct' => false, 'points' => 0]);
+        // Two correct options: one point each, so the quiz is worth 2.
+        $question = $quiz->questions()->create(['text' => 'Q?', 'type' => QuestionType::MULTIPLE_CHOICE]);
+        $question->options()->create(['text' => 'Right', 'is_correct' => true]);
+        $question->options()->create(['text' => 'Right too', 'is_correct' => true]);
+        $question->options()->create(['text' => 'Wrong', 'is_correct' => false]);
 
         return $quiz;
     }
