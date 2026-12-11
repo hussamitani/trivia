@@ -1,5 +1,8 @@
-@extends('layouts.app')
+@extends(($quizVariant ?? null) ? "variants.v{$quizVariant}.layout" : 'layouts.app')
 @section('content')
+@if($quizVariant ?? null)
+    @include("variants.v{$quizVariant}.results")
+@else
     <div class="container my-4 max-w-2xl mx-auto">
         <br>
         <div class="card mb-4">
@@ -66,4 +69,5 @@
             </div>
         @endforeach
     </div>
+@endif
 @endsection

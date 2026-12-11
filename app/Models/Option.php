@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use Database\Factories\OptionFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -13,28 +16,28 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property bool $is_correct
  * @property int $sort_order
  * @property int $points
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \App\Models\Question $question
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Question $question
  *
- * @method static \Database\Factories\OptionFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereIsCorrect($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option wherePoints($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereQuestionId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereSortOrder($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereText($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Option whereUpdatedAt($value)
+ * @method static OptionFactory factory($count = null, $state = [])
+ * @method static Builder<static>|Option newModelQuery()
+ * @method static Builder<static>|Option newQuery()
+ * @method static Builder<static>|Option query()
+ * @method static Builder<static>|Option whereCreatedAt($value)
+ * @method static Builder<static>|Option whereId($value)
+ * @method static Builder<static>|Option whereIsCorrect($value)
+ * @method static Builder<static>|Option wherePoints($value)
+ * @method static Builder<static>|Option whereQuestionId($value)
+ * @method static Builder<static>|Option whereSortOrder($value)
+ * @method static Builder<static>|Option whereText($value)
+ * @method static Builder<static>|Option whereUpdatedAt($value)
  *
  * @mixin \Eloquent
  */
 class Option extends Model
 {
-    /** @use HasFactory<\Database\Factories\OptionFactory> */
+    /** @use HasFactory<OptionFactory> */
     use HasFactory;
 
     protected $fillable = [

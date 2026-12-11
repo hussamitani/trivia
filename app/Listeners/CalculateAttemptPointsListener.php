@@ -27,7 +27,7 @@ class CalculateAttemptPointsListener // implements ShouldQueue
         foreach ($quiz->questions as $question) {
             $temp = 0;
             $questionChoice = $choices->where('question_id', $question->id)->first();
-            if (!$questionChoice?->selected_options) {
+            if (! $questionChoice?->selected_options) {
                 continue; // Skip if no choice was made for this question
             }
             $selectedOptions = $questionChoice->selected_options;

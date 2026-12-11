@@ -13,6 +13,9 @@
         <div class="text-2xl font-extrabold text-indigo-700 tracking-tight">Quiz App</div>
         <nav class="space-x-6">
             <a href="/quizzes" class="text-gray-700 hover:text-indigo-600 font-medium transition">Quizzes</a>
+            @auth
+                <a href="{{ route('profile') }}" class="text-gray-700 hover:text-indigo-600 font-medium transition">My profile</a>
+            @endauth
             <!-- Add more links as needed -->
         </nav>
     </div>
@@ -29,6 +32,7 @@
         &copy; {{ date('Y') }} Quiz App &mdash; All rights reserved.
     </div>
 </footer>
+@include('variants._switcher')
 @livewireScripts
 </body>
 </html>

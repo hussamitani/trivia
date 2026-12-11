@@ -12,8 +12,7 @@
                 },
                 {
                     "text": "Mercury",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Earth",
@@ -27,13 +26,11 @@
             "options": [
                 {
                     "text": "JavaScript",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Python",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Excel",
@@ -41,8 +38,7 @@
                 },
                 {
                     "text": "Ruby",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -52,8 +48,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",

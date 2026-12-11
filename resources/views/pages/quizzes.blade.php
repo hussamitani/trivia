@@ -1,13 +1,36 @@
-@extends('layouts.app')
+@extends('layouts.site')
 @section('content')
-    <div class="container mx-auto px-4 py-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <h1 class="v10-page-title">Pick a quiz</h1>
+
+    @if($quizzes->isEmpty())
+        <div class="v10-empty">
+            <p>There are no quizzes yet. Quizzes appear here once they're created in the admin area.</p>
+        </div>
+    @else
+        <div class="v10-quizgrid">
             @foreach($quizzes as $quiz)
-                <a href="{{ url('quizzes/' . $quiz->id . '/attempt') }}" class="block bg-white rounded-lg shadow hover:shadow-lg transition-shadow duration-200 p-6 border border-gray-100 hover:border-blue-400">
-                    <h5 class="text-xl font-semibold mb-2 text-gray-800">{{ $quiz->title }}</h5>
-                    <p class="text-gray-600">{{ $quiz->description }}</p>
+                @php($last = $lastAttempts->get($quiz->id))
+                @php($inProgress = in_array($quiz->id, $inProgressQuizIds))
+                <a href="{{ route('quiz.attempt', $quiz) }}" class="v10-quizcard">
+                    <h2>{{ $quiz->title }}</h2>
+                    @if($inProgress || $last)
+                        <span class="v10-quizcard-meta">
+                            @if($last)
+                                <span class="v10-quizcard-score" title="Score of your last attempt">
+                                    <x-heroicon-o-trophy aria-hidden="true" />
+                                    <strong>{{ $last->final_score === null ? '–' : round($last->final_score, 2).' / '.$last->quiz->maxScore() }}</strong>
+                                    <span class="v10-sr"> points last time</span>
+                                </span>
+                            @endif
+                            @if($inProgress)
+                                <span class="v10-quizcard-badge" title="Saved progress, pick up where you left off">
+                                    <x-heroicon-o-play aria-hidden="true" />In progress
+                                </span>
+                            @endif
+                        </span>
+                    @endif
                 </a>
             @endforeach
         </div>
-    </div>
+    @endif
 @endsection

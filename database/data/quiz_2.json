@@ -8,8 +8,7 @@
             "options": [
                 {
                     "text": "Python",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "HTML",
@@ -21,8 +20,7 @@
                 },
                 {
                     "text": "Java",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -32,8 +30,7 @@
             "options": [
                 {
                     "text": "Tokyo",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Beijing",
@@ -47,13 +44,11 @@
             "options": [
                 {
                     "text": "2",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "3",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "4",
@@ -61,8 +56,7 @@
                 },
                 {
                     "text": "5",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "6",
@@ -80,8 +74,7 @@
                 },
                 {
                     "text": "Dolphin",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Eagle",
@@ -89,8 +82,7 @@
                 },
                 {
                     "text": "Bat",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -104,8 +96,7 @@
                 },
                 {
                     "text": "100",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "110",
@@ -119,13 +110,11 @@
             "options": [
                 {
                     "text": "Chrome",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Firefox",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Windows",
@@ -133,8 +122,7 @@
                 },
                 {
                     "text": "Safari",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Linux",
@@ -148,8 +136,7 @@
             "options": [
                 {
                     "text": "George Orwell",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Aldous Huxley",
@@ -171,13 +158,11 @@
                 },
                 {
                     "text": "Apple",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Banana",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Potato",
@@ -185,8 +170,7 @@
                 },
                 {
                     "text": "Tomato",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -200,8 +184,7 @@
                 },
                 {
                     "text": "2",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "3",
@@ -209,8 +192,7 @@
                 },
                 {
                     "text": "4",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "5",
@@ -218,8 +200,7 @@
                 },
                 {
                     "text": "6",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -233,8 +214,7 @@
                 },
                 {
                     "text": "Jupiter",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Saturn",
@@ -248,8 +228,7 @@
             "options": [
                 {
                     "text": "Red",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Pink",
@@ -257,13 +236,11 @@
                 },
                 {
                     "text": "Blue",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Green",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Brown",
@@ -277,13 +254,11 @@
             "options": [
                 {
                     "text": "Object-oriented",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Procedural",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Relational",
@@ -291,8 +266,7 @@
                 },
                 {
                     "text": "Functional",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -302,13 +276,11 @@
             "options": [
                 {
                     "text": "Asia",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Africa",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Greenland",
@@ -316,28 +288,23 @@
                 },
                 {
                     "text": "Europe",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Australia",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Antarctica",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "South America",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "North America",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -347,13 +314,11 @@
             "options": [
                 {
                     "text": "GET",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "POST",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "FETCH",
@@ -361,13 +326,11 @@
                 },
                 {
                     "text": "PUT",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "DELETE",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -377,8 +340,7 @@
             "options": [
                 {
                     "text": "Vincent van Gogh",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Pablo Picasso",
@@ -392,8 +354,7 @@
             "options": [
                 {
                     "text": "React",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Laravel",
@@ -401,8 +362,7 @@
                 },
                 {
                     "text": "Vue",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Django",
@@ -410,8 +370,7 @@
                 },
                 {
                     "text": "Angular",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -421,13 +380,11 @@
             "options": [
                 {
                     "text": "jpg",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "png",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "exe",
@@ -435,13 +392,11 @@
                 },
                 {
                     "text": "gif",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "bmp",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "pdf",
@@ -459,13 +414,11 @@
                 },
                 {
                     "text": "Mars",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Venus",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Sun",
@@ -483,8 +436,7 @@
                 },
                 {
                     "text": "Linux",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "macOS",
@@ -492,8 +444,7 @@
                 },
                 {
                     "text": "FreeBSD",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -503,13 +454,11 @@
             "options": [
                 {
                     "text": "px",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "em",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "kg",
@@ -517,13 +466,11 @@
                 },
                 {
                     "text": "rem",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "cm",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "sec",

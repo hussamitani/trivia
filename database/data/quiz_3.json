@@ -8,8 +8,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points":1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -27,8 +26,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -38,8 +36,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -53,8 +50,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -72,8 +68,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -87,8 +82,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -102,8 +96,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -113,8 +106,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -132,8 +124,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -143,8 +134,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -162,8 +152,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -173,8 +162,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -192,8 +180,7 @@
                 },
                 {
                     "text": "False",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -203,8 +190,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",
@@ -218,8 +204,7 @@
             "options": [
                 {
                     "text": "True",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "False",

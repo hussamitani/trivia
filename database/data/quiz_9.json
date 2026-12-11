@@ -8,8 +8,7 @@
             "options": [
                 {
                     "text": "Na",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "S",
@@ -31,8 +30,7 @@
                 },
                 {
                     "text": "Albert Einstein",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Nikola Tesla",

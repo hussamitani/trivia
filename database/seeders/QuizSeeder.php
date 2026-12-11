@@ -16,6 +16,7 @@ class QuizSeeder extends Seeder
     public function run(): void
     {
         // load json from database/data
+        /*
         $this->importQuiz(database_path('data/quiz_1.json'));
         $this->importQuiz(database_path('data/quiz_2.json'));
         $this->importQuiz(database_path('data/quiz_3.json'));
@@ -26,6 +27,27 @@ class QuizSeeder extends Seeder
         $this->importQuiz(database_path('data/quiz_8.json'));
         $this->importQuiz(database_path('data/quiz_9.json'));
         $this->importQuiz(database_path('data/quiz_10.json'));
+        $this->importQuiz(database_path('data/quiz_11.json'));
+        $this->importQuiz(database_path('data/quiz_12.json'));
+        $this->importQuiz(database_path('data/quiz_13.json'));
+        $this->importQuiz(database_path('data/quiz_14.json'));
+        $this->importQuiz(database_path('data/quiz_15.json'));
+        $this->importQuiz(database_path('data/quiz_16.json'));
+        $this->importQuiz(database_path('data/quiz_17.json'));
+        $this->importQuiz(database_path('data/quiz_18.json'));
+        $this->importQuiz(database_path('data/quiz_19.json'));
+        $this->importQuiz(database_path('data/quiz_21.json'));
+        $this->importQuiz(database_path('data/quiz_22.json'));
+        $this->importQuiz(database_path('data/quiz_23.json'));
+        $this->importQuiz(database_path('data/quiz_24.json'));
+        $this->importQuiz(database_path('data/quiz_25.json'));
+        $this->importQuiz(database_path('data/quiz_26.json'));
+        $this->importQuiz(database_path('data/quiz_27.json'));
+        $this->importQuiz(database_path('data/quiz_28.json'));
+        $this->importQuiz(database_path('data/quiz_29.json'));
+        */
+        $this->importQuiz(database_path('data/quiz_30.json'));
+        $this->importQuiz(database_path('data/quiz_31.json'));
     }
 
     public function importQuiz(string $path): void

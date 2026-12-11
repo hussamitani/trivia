@@ -1,6 +1,9 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\TriviaPanelProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\TriviaPanelProvider::class,
+    AppServiceProvider::class,
+    TriviaPanelProvider::class,
 ];

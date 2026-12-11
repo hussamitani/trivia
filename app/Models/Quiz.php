@@ -2,36 +2,40 @@
 
 namespace App\Models;
 
+use Database\Factories\QuizFactory;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
  * @property string $title
  * @property string|null $description
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Attempt> $attempts
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Collection<int, Attempt> $attempts
  * @property-read int|null $attempts_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Question> $questions
+ * @property-read Collection<int, Question> $questions
  * @property-read int|null $questions_count
  *
- * @method static \Database\Factories\QuizFactory factory($count = null, $state = [])
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz whereTitle($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Quiz whereUpdatedAt($value)
+ * @method static QuizFactory factory($count = null, $state = [])
+ * @method static Builder<static>|Quiz newModelQuery()
+ * @method static Builder<static>|Quiz newQuery()
+ * @method static Builder<static>|Quiz query()
+ * @method static Builder<static>|Quiz whereCreatedAt($value)
+ * @method static Builder<static>|Quiz whereDescription($value)
+ * @method static Builder<static>|Quiz whereId($value)
+ * @method static Builder<static>|Quiz whereTitle($value)
+ * @method static Builder<static>|Quiz whereUpdatedAt($value)
  *
  * @mixin \Eloquent
  */
 class Quiz extends Model
 {
-    /** @use HasFactory<\Database\Factories\QuizFactory> */
+    /** @use HasFactory<QuizFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -47,5 +51,11 @@ class Quiz extends Model
     public function attempts(): HasMany
     {
         return $this->hasMany(Attempt::class);
+    }
+
+    /** Highest possible score: every option's points, the same total the results page uses. Needs questions.options loaded. */
+    public function maxScore(): int
+    {
+        return (int) round($this->questions->pluck('options')->flatten()->sum('points'));
     }
 }

@@ -6,9 +6,9 @@
             "type": "multiple",
             "question": "Which of these are mammals?",
             "options": [
-                { "text": "Dog", "is_correct": true, "points": 1 },
+                { "text": "Dog", "is_correct": true },
                 { "text": "Crocodile", "is_correct": false },
-                { "text": "Whale", "is_correct": true, "points": 1 },
+                { "text": "Whale", "is_correct": true },
                 { "text": "Eagle", "is_correct": false }
             ]
         },
@@ -16,9 +16,9 @@
             "type": "multiple",
             "question": "Which of these are prime numbers?",
             "options": [
-                { "text": "2", "is_correct": true, "points": 1 },
+                { "text": "2", "is_correct": true },
                 { "text": "4", "is_correct": false },
-                { "text": "5", "is_correct": true, "points": 1 },
+                { "text": "5", "is_correct": true },
                 { "text": "9", "is_correct": false }
             ]
         }

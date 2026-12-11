@@ -3,7 +3,7 @@
     "description": "A quiz with a single question and 3 correct answers",
     "quiz": [
         {
-            "type": "single",
+            "type": "multiple",
             "question": "What is a unit for measuring temperature?",
             "options": [
                 {

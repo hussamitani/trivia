@@ -16,8 +16,7 @@
                 },
                 {
                     "text": "Paris",
-                    "is_correct": true,
-                    "points":1
+                    "is_correct": true
                 },
                 {
                     "text": "Rome",
@@ -35,8 +34,7 @@
                 },
                 {
                     "text": "Mars",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Jupiter",
@@ -58,8 +56,7 @@
                 },
                 {
                     "text": "William Shakespeare",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Mark Twain",
@@ -89,8 +86,7 @@
                 },
                 {
                     "text": "Pacific Ocean",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 }
             ]
         },
@@ -104,8 +100,7 @@
                 },
                 {
                     "text": "H2O",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "CO2",
@@ -127,8 +122,7 @@
                 },
                 {
                     "text": "Brazil",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "UK",
@@ -154,8 +148,7 @@
                 },
                 {
                     "text": "Diamond",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Silver",
@@ -177,8 +170,7 @@
                 },
                 {
                     "text": "Leonardo da Vinci",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "Claude Monet",
@@ -200,8 +192,7 @@
                 },
                 {
                     "text": "2",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "3",
@@ -219,8 +210,7 @@
                 },
                 {
                     "text": "Portuguese",
-                    "is_correct": true,
-                    "points": 1
+                    "is_correct": true
                 },
                 {
                     "text": "French",
